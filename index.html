@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线图片压缩工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📷 证件照压缩工具</h1>
+        <p class="subtitle">保持原有尺寸，压缩至1M以下</p>
+        
+        <div class="upload-area" id="uploadArea">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="upload-content">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>点击或拖拽上传图片</p>
+                <span>支持 JPG、PNG、WEBP 格式</span>
+            </div>
+        </div>
+
+        <div class="result-area" id="resultArea" style="display: none;">
+            <div class="image-compare">
+                <div class="image-box">
+                    <h3>原图</h3>
+                    <img id="originalImage" alt="原图">
+                    <p class="image-info" id="originalInfo"></p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="image-box">
+                    <h3>压缩后</h3>
+                    <img id="compressedImage" alt="压缩后">
+                    <p class="image-info" id="compressedInfo"></p>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="downloadBtn" class="btn btn-primary">💾 下载压缩图片</button>
+                <button id="resetBtn" class="btn btn-secondary">🔄 重新上传</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>正在压缩中...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
